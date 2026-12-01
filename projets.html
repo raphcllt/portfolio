@@ -42,6 +42,7 @@
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin:-8px 0 24px;">
         <a class="badge" href="#stage-urps" style="text-decoration:none; padding:6px 14px; font-size:0.78rem;">Stage URPS</a>
         <a class="badge" href="#sloom" style="text-decoration:none; padding:6px 14px; font-size:0.78rem;">SLOOM</a>
+        <a class="badge" href="#easybee" style="text-decoration:none; padding:6px 14px; font-size:0.78rem;">EasyBee</a>
         <a class="badge" href="#homelab" style="text-decoration:none; padding:6px 14px; font-size:0.78rem;">Homelab</a>
         <a class="badge" href="#but-rt" style="text-decoration:none; padding:6px 14px; font-size:0.78rem;">BUT RT</a>
         <a class="badge" href="#incident" style="text-decoration:none; padding:6px 14px; font-size:0.78rem;">Incident macOS</a>
@@ -107,7 +108,7 @@
           </h4>
           <p><strong>Contexte :</strong> Pour le futur site sport-santé de l'URPS, il fallait imaginer un moyen de vérifier qu'un professionnel de santé s'inscrivant sur la plateforme était bien réel, via son numéro RPPS.</p>
           <p><strong>Réalisation :</strong> Test de l'API FHIR ANS (Gravitee) sur Postman avec un numéro RPPS, analyse du retour JSON, et rédaction d'une documentation détaillant la logique de vérification avec un exemple d'implémentation en PHP.</p>
-          <p><strong>Résultat :</strong> L'API confirmait bien l'existence du numéro, mais l'analyse a révélé que le numéro RPPS est une donnée publique — son utilisation seule ne suffit donc pas à garantir une authentification sécurisée, un constat remonté pour orienter la suite du projet vers un facteur de vérification complémentaire.</p>
+          <p><strong>Résultat :</strong> L'API confirmait bien l'existence du numéro, mais l'analyse a révélé que le numéro RPPS est une donnée publique - son utilisation seule ne suffit donc pas à garantir une authentification sécurisée, un constat remonté pour orienter la suite du projet vers un facteur de vérification complémentaire.</p>
           <div class="project-tags">
             <span class="tag">API FHIR ANS</span>
             <span class="tag">Postman</span>
@@ -118,33 +119,90 @@
       </div>
 
       <div class="project-card" id="sloom">
-        <h3><i class="fa-solid fa-database" style="color:var(--accent); margin-right:8px;"></i> Mise en place d'une infrastructure serveur – Entreprise SLOOM</h3>
-        <p><strong>Contexte :</strong> Projet de groupe BTS SIO SISR — l'entreprise SLOOM avait besoin de remplacer un tableur de gestion des réservations par une solution structurée et fiable, hébergée sur un serveur dédié.</p>
-        <p><strong>Réalisation :</strong> Installation et configuration d'un serveur de base de données sous Linux (sans interface graphique) pour héberger la base de données de l'application de gestion des salles. Comparaison de 3 solutions de sauvegarde automatisée (dump planifié, réplication, snapshot) et mise en place de la solution retenue. Déploiement d'un serveur DHCP et configuration d'un poste client Windows 11 en machine virtuelle simulant le poste de l'accueil, avec attribution d'adresse IP dynamique selon le plan d'adressage défini en mission 2.</p>
-        <p><strong>Résultat :</strong> Infrastructure opérationnelle avec serveur BDD Linux, politique de sauvegarde automatisée en place, et poste client Windows 11 fonctionnel récupérant dynamiquement son adresse IP via le serveur DHCP.</p>
-        <div class="project-tags">
-          <span class="tag">Linux</span>
-          <span class="tag">MySQL / MariaDB</span>
-          <span class="tag">DHCP</span>
-          <span class="tag">Windows 11</span>
-          <span class="tag">VirtualBox</span>
-          <span class="tag">Sauvegarde BDD</span>
-          <span class="tag">Administration système</span>
+        <h3><i class="fa-solid fa-school" style="color:var(--accent); margin-right:8px;"></i> 1ère année (SLOOM)</h3>
+        <p style="font-size:0.85rem; color:#718096; margin-bottom:20px;">Projets de groupe BTS SIO SISR menés pour l'entreprise fictive SLOOM.</p>
+
+        <div style="border-left:3px solid var(--accent); padding-left:16px; margin-bottom:22px;">
+          <h4 style="font-family:'Rajdhani',sans-serif; font-size:1rem; color:#1a202c; margin-bottom:6px;">
+            <i class="fa-solid fa-database" style="color:var(--accent); margin-right:8px;"></i> Mise en place d'une infrastructure serveur
+          </h4>
+          <p><strong>Contexte :</strong> Projet de groupe BTS SIO SISR - l'entreprise SLOOM avait besoin de remplacer un tableur de gestion des réservations par une solution structurée et fiable, hébergée sur un serveur dédié.</p>
+          <p><strong>Réalisation :</strong> Installation et configuration d'un serveur de base de données sous Linux (sans interface graphique) pour héberger la base de données de l'application de gestion des salles. Comparaison de 3 solutions de sauvegarde automatisée (dump planifié, réplication, snapshot) et mise en place de la solution retenue. Déploiement d'un serveur DHCP et configuration d'un poste client Windows 11 en machine virtuelle simulant le poste de l'accueil, avec attribution d'adresse IP dynamique selon le plan d'adressage défini en mission 2.</p>
+          <p><strong>Résultat :</strong> Infrastructure opérationnelle avec serveur BDD Linux, politique de sauvegarde automatisée en place, et poste client Windows 11 fonctionnel récupérant dynamiquement son adresse IP via le serveur DHCP.</p>
+          <div class="project-tags">
+            <span class="tag">Linux</span>
+            <span class="tag">MySQL / MariaDB</span>
+            <span class="tag">DHCP</span>
+            <span class="tag">Windows 11</span>
+            <span class="tag">VirtualBox</span>
+            <span class="tag">Sauvegarde BDD</span>
+            <span class="tag">Administration système</span>
+          </div>
+        </div>
+
+        <div style="border-left:3px solid var(--accent); padding-left:16px;">
+          <h4 style="font-family:'Rajdhani',sans-serif; font-size:1rem; color:#1a202c; margin-bottom:6px;">
+            <i class="fa-solid fa-fire-flame-curved" style="color:var(--accent); margin-right:8px;"></i> Sécurisation du réseau & wiki interne
+          </h4>
+          <p><strong>Contexte :</strong> Projet de groupe BTS SIO SISR - le réseau de SLOOM étant en place, l'objectif était de le sécuriser et de mettre en place des services complémentaires pour les équipes internes.</p>
+          <p><strong>Réalisation :</strong> Élaboration d'un plan de sécurisation réseau détaillé (pare-feu, protocoles, ports, adresses IP). Installation et configuration d'une solution pare-feu professionnelle pour contrôler l'ensemble des flux. Déploiement d'un serveur DNS sécurisé avec mise en place de DNSSEC pour prévenir le spoofing et l'empoisonnement de cache. Installation et configuration d'un wiki interne collaboratif (intranet) accessible à l'ensemble des utilisateurs de SLOOM.</p>
+          <p><strong>Résultat :</strong> Réseau sécurisé avec pare-feu opérationnel, résolution DNS fonctionnelle et protégée, et wiki interne déployé - accompagnés de documentations techniques et d'un rapport de tests complet.</p>
+          <div class="project-tags">
+            <span class="tag">Pare-feu</span>
+            <span class="tag">DNS / DNSSEC</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Sécurité réseau</span>
+            <span class="tag">Wiki / Intranet</span>
+            <span class="tag">Plan de sécurisation</span>
+          </div>
         </div>
       </div>
 
-      <div class="project-card">
-        <h3><i class="fa-solid fa-fire-flame-curved" style="color:var(--accent); margin-right:8px;"></i> Sécurisation du réseau & wiki interne – Entreprise SLOOM</h3>
-        <p><strong>Contexte :</strong> Projet de groupe BTS SIO SISR — le réseau de SLOOM étant en place, l'objectif était de le sécuriser et de mettre en place des services complémentaires pour les équipes internes.</p>
-        <p><strong>Réalisation :</strong> Élaboration d'un plan de sécurisation réseau détaillé (pare-feu, protocoles, ports, adresses IP). Installation et configuration d'une solution pare-feu professionnelle pour contrôler l'ensemble des flux. Déploiement d'un serveur DNS sécurisé avec mise en place de DNSSEC pour prévenir le spoofing et l'empoisonnement de cache. Installation et configuration d'un wiki interne collaboratif (intranet) accessible à l'ensemble des utilisateurs de SLOOM.</p>
-        <p><strong>Résultat :</strong> Réseau sécurisé avec pare-feu opérationnel, résolution DNS fonctionnelle et protégée, et wiki interne déployé — accompagnés de documentations techniques et d'un rapport de tests complet.</p>
-        <div class="project-tags">
-          <span class="tag">Pare-feu</span>
-          <span class="tag">DNS / DNSSEC</span>
-          <span class="tag">Linux</span>
-          <span class="tag">Sécurité réseau</span>
-          <span class="tag">Wiki / Intranet</span>
-          <span class="tag">Plan de sécurisation</span>
+      <div class="project-card" id="easybee">
+        <h3><i class="fa-solid fa-warehouse" style="color:var(--accent); margin-right:8px;"></i> 2ème année (EasyBee)</h3>
+        <p style="font-size:0.85rem; color:#718096; margin-bottom:20px;">Projets de groupe BTS SIO SISR menés pour l'entreprise fictive EASY BEE.</p>
+
+        <div style="border-left:3px solid var(--accent); padding-left:16px; margin-bottom:22px;">
+          <h4 style="font-family:'Rajdhani',sans-serif; font-size:1rem; color:#1a202c; margin-bottom:6px;">
+            <i class="fa-solid fa-network-wired" style="color:var(--accent); margin-right:8px;"></i> Mise en place du DHCP
+          </h4>
+          <p><strong>Contexte :</strong> Projet EASY BEE - les postes des différents VLAN devaient recevoir leur configuration IP automatiquement depuis un serveur DHCP centralisé, avec une adresse fixe garantie pour certains postes.</p>
+          <p><strong>Réalisation :</strong> Sous Proxmox, création d'un pont Linux isolé (vmbr1, sans adresse IP) et clonage d'un template Debian en VM « dhcp-easybee », dotée d'une seconde carte réseau en IP fixe (10.0.10.2/24). Installation d'isc-dhcp-server limité à cette interface, puis rédaction de dhcpd.conf : options globales, sous-réseaux des VLAN 10, 20 et 30 et réservation par adresse MAC pour un poste. Syntaxe validée avec <code>dhcpd -t</code>. Test depuis une VM cliente reliée au même pont : renouvellement du bail avec <code>dhclient</code> (échange DISCOVER, OFFER, REQUEST, ACK), puis mise à jour de la réservation avec l'adresse MAC du client.</p>
+          <p><strong>Résultat :</strong> Serveur DHCP opérationnel : le client reçoit d'abord une adresse dynamique (10.0.10.101), puis l'adresse réservée (10.0.10.10) une fois la réservation configurée.</p>
+          <div class="project-tags">
+            <span class="tag">DHCP</span>
+            <span class="tag">isc-dhcp-server</span>
+            <span class="tag">Réservation DHCP</span>
+            <span class="tag">VLAN</span>
+            <span class="tag">Plan d'adressage</span>
+            <span class="tag">Debian</span>
+            <span class="tag">Proxmox VE</span>
+          </div>
+          <a href="pdf/dhcp_easybee.pdf" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:7px 16px; background:#1a1a2e; color:#fff; border-radius:6px; font-size:0.82rem; text-decoration:none; transition:opacity 0.2s;">
+            <i class="fa-solid fa-file-pdf"></i> Consulter la documentation (PDF)
+          </a>
+        </div>
+
+        <div style="border-left:3px solid var(--accent); padding-left:16px;">
+          <h4 style="font-family:'Rajdhani',sans-serif; font-size:1rem; color:#1a202c; margin-bottom:6px;">
+            <i class="fa-solid fa-lock" style="color:var(--accent); margin-right:8px;"></i> Liaison IPsec site à site entre l'entrepôt et le magasin
+          </h4>
+          <p><strong>Contexte :</strong> EASY BEE relie un magasin (VLAN 40, 10.0.40.0/24) à un entrepôt (VLAN 30, 10.0.30.0/24) par un réseau non maîtrisé. Les échanges de l'application de gestion de stock devaient donc être chiffrés. Paramètres imposés : IKE et ESP en AES-256 / SHA-256, groupe MODP 2048, authentification par clé pré-partagée.</p>
+          <p><strong>Réalisation :</strong> Le matériel du devis n'étant pas disponible, la maquette a été simulée sous Proxmox avec deux routeurs Linux (Debian 12) reliés par un pont isolé (vmbr2), leurs réseaux internes étant émulés par des interfaces dummy. Installation de strongSwan 5.9.8, configuration d'un tunnel IKEv2 dans <code>/etc/ipsec.conf</code> (réseaux protégés, algorithmes imposés, démarrage automatique), clé pré-partagée stockée dans <code>/etc/ipsec.secrets</code> avec des droits restreints (600), puis configuration miroir sur le second routeur et activation du service au démarrage.</p>
+          <p><strong>Résultat :</strong> Tunnel établi et validé par 5 tests : état ESTABLISHED en IKEv2 avec les algorithmes imposés, pings entre les deux LAN sans perte dans les deux sens, seul du trafic ESP visible sur le lien inter-sites (chiffrement confirmé), et tunnel rétabli automatiquement après redémarrage.</p>
+          <div class="project-tags">
+            <span class="tag">IPsec</span>
+            <span class="tag">IKEv2</span>
+            <span class="tag">strongSwan</span>
+            <span class="tag">AES-256 / SHA-256</span>
+            <span class="tag">VPN site à site</span>
+            <span class="tag">Debian 12</span>
+            <span class="tag">Proxmox VE</span>
+            <span class="tag">tcpdump</span>
+          </div>
+          <a href="pdf/ipsec_easybee.pdf" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding:7px 16px; background:#1a1a2e; color:#fff; border-radius:6px; font-size:0.82rem; text-decoration:none; transition:opacity 0.2s;">
+            <i class="fa-solid fa-file-pdf"></i> Consulter la documentation (PDF)
+          </a>
         </div>
       </div>
 
@@ -214,8 +272,8 @@
 
       <div class="project-card">
         <h3><i class="fa-solid fa-tower-broadcast" style="color:var(--accent); margin-right:8px;"></i> Analyse des expérimentations 5G en France - SAE BUT RT</h3>
-        <p><strong>Contexte :</strong> SAE réalisée en groupe durant le BUT RT — analyse d'un jeu de données réel issu de l'ARCEP portant sur les sites d'expérimentation 5G autorisés en France.</p>
-        <p><strong>Réalisation :</strong> Traitement et visualisation des données en Python : génération de tableaux interactifs (Tkinter) listant les acteurs engagés par région, création d'une carte interactive géolocalisée (Folium) avec clustering des marqueurs et légende, et production de graphiques statistiques (Matplotlib) — répartition des expérimentations par région, top 10 des entreprises, et technologies les plus utilisées. Collaboration via Git/GitHub.</p>
+        <p><strong>Contexte :</strong> SAE réalisée en groupe durant le BUT RT - analyse d'un jeu de données réel issu de l'ARCEP portant sur les sites d'expérimentation 5G autorisés en France.</p>
+        <p><strong>Réalisation :</strong> Traitement et visualisation des données en Python : génération de tableaux interactifs (Tkinter) listant les acteurs engagés par région, création d'une carte interactive géolocalisée (Folium) avec clustering des marqueurs et légende, et production de graphiques statistiques (Matplotlib) - répartition des expérimentations par région, top 10 des entreprises, et technologies les plus utilisées. Collaboration via Git/GitHub.</p>
         <p><strong>Résultat :</strong> Bilan complet sous forme de tableaux, graphiques commentés et carte interactive répertoriant l'ensemble des sites d'expérimentation avec leurs caractéristiques (bande de fréquences, domaines R&D).</p>
         <div class="project-tags">
           <span class="tag">Python</span>
@@ -234,9 +292,9 @@
 
       <div class="project-card">
         <h3><i class="fa-solid fa-server" style="color:var(--accent); margin-right:8px;"></i> Infrastructure réseau physique Cisco avec Active Directory – SAE BUT RT</h3>
-        <p><strong>Contexte :</strong> SAE réalisée en groupe durant le BUT RT — déploiement d'une infrastructure réseau réelle sur équipements physiques Cisco (routeurs et switches), avec gestion centralisée des utilisateurs via Active Directory.</p>
+        <p><strong>Contexte :</strong> SAE réalisée en groupe durant le BUT RT - déploiement d'une infrastructure réseau réelle sur équipements physiques Cisco (routeurs et switches), avec gestion centralisée des utilisateurs via Active Directory.</p>
         <p><strong>Réalisation :</strong> Câblage et configuration de routeurs et switches Cisco physiques, mise en place du routage dynamique avec le protocole RIP, déploiement d'un serveur Active Directory avec création de comptes utilisateurs, groupes, GPO et jonction des postes au domaine pour permettre l'authentification des sessions utilisateurs.</p>
-        <p><strong>Résultat :</strong> Infrastructure réseau entièrement fonctionnelle, démontrée et présentée devant un jury — les utilisateurs pouvaient s'authentifier sur les postes du domaine via Active Directory.</p>
+        <p><strong>Résultat :</strong> Infrastructure réseau entièrement fonctionnelle, démontrée et présentée devant un jury - les utilisateurs pouvaient s'authentifier sur les postes du domaine via Active Directory.</p>
         <div class="project-tags">
           <span class="tag">Cisco (physique)</span>
           <span class="tag">RIP</span>
@@ -287,7 +345,7 @@
             <i class="fa-solid fa-rotate" style="color:var(--accent); margin-right:8px;"></i> Éradication & remédiation
           </h4>
           <p><strong>Réalisation :</strong> Face à la compromission root confirmée, choix d'une réinstallation complète plutôt qu'un nettoyage manuel partiel : sauvegarde sélective des données personnelles, effacement du groupe de volumes APFS complet via l'Utilitaire de disque en mode Recovery, puis réinstallation propre de macOS. Rotation de l'ensemble des identifiants sensibles (Apple ID, comptes principaux) depuis un appareil sain, déconnexion des sessions actives sur les services concernés.</p>
-          <p><strong>Résultat :</strong> Système entièrement assaini, vérifié a posteriori par une nouvelle inspection des emplacements de persistance identifiés — aucune trace résiduelle du malware. Reconstruction progressive de l'environnement de travail avec réinstallation des applications exclusivement depuis leurs sources officielles.</p>
+          <p><strong>Résultat :</strong> Système entièrement assaini, vérifié a posteriori par une nouvelle inspection des emplacements de persistance identifiés - aucune trace résiduelle du malware. Reconstruction progressive de l'environnement de travail avec réinstallation des applications exclusivement depuis leurs sources officielles.</p>
           <div class="project-tags">
             <span class="tag">Utilitaire de disque</span>
             <span class="tag">APFS</span>
